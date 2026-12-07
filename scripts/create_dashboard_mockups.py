@@ -25,7 +25,7 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, default=PROJECT_ROOT / "screenshots")
     parser.add_argument("--output-dir", type=Path, default=PROJECT_ROOT / "mockups")
-    parser.add_argument("--scale", type=int, choices=range(1, 5), default=2)
+    parser.add_argument("--scale", type=int, choices=range(1, 5), default=1)
     parser.add_argument("--padding", type=int, default=96, help="Outer padding before scaling, in pixels.")
     parser.add_argument("--radius", type=int, default=18, help="Window corner radius before scaling, in pixels.")
     arguments = parser.parse_args()
@@ -120,7 +120,8 @@ def render_mockup(source: Path, destination: Path, scale: int, padding: int, rad
         brand_font = load_font(11 * scale)
         draw.text((frame_width - 84 * scale, 20 * scale), "POWER BI", font=brand_font, fill="#64758B")
 
-    screenshot = screenshot.resize((content_width, content_height), Image.Resampling.LANCZOS)
+    if scale != 1:
+        screenshot = screenshot.resize((content_width, content_height), Image.Resampling.LANCZOS)
     frame.alpha_composite(screenshot, (0, header_height))
     mask = Image.new("L", frame.size)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, frame_width - 1, frame_height - 1), radius=radius * scale, fill=255)

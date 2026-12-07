@@ -95,34 +95,37 @@ La version professionnelle est disponible dans [`powerbi/Smart_Industrial_Mainte
 2. **Equipment Diagnostics** présente la pression TP3, la température de l'huile et le courant moteur, avec des courbes séparées et des couleurs stables par grandeur physique.
 3. **Incidents & Temporal Analysis** présente la chronologie des périodes, les observations associées et leurs répartitions mensuelle et horaire, avec un tableau détaillé et des filtres d'incident et de tranche horaire.
 
-Les visuels ci-dessous utilisent des captures réelles de Power BI Desktop, prises le 7 décembre 2026 et recadrées sur le canevas du rapport. Les captures sources sont conservées dans [`screenshots/`](./screenshots/). Un script Pillow ajoute un cadre de fenêtre, des coins arrondis, une ombre et un fond dégradé, puis exporte les mockups PNG dans [`mockups/`](./mockups/). L'export 2× agrandit la capture source sans ajouter de détails aux données affichées.
+Les trois captures proviennent de l’export PDF natif du rapport Power BI Desktop du 7 décembre 2026. Les textes et graphiques vectoriels sont rendus directement en **PNG 4K (3840 × 2160)**, sans agrandir les anciennes captures. Les sources sont conservées dans [`screenshots/`](./screenshots/). Le script Pillow ajoute le cadre, les coins arrondis, l’ombre et le dégradé dans [`mockups/`](./mockups/), en conservant les pixels du rapport à leur résolution native. **Cliquer sur un aperçu pour ouvrir sa capture 4K et lire les chiffres en pleine résolution.**
 
 ### Executive Overview
 
-![Executive Overview — indicateurs et observations associées aux incidents](./mockups/01-executive-overview.png)
+[![Executive Overview — indicateurs et observations associées aux incidents](./mockups/01-executive-overview.png)](./screenshots/01-executive-overview.png)
 
 ### Equipment Diagnostics
 
-![Equipment Diagnostics — pression, température et courant de l'APU](./mockups/02-equipment-diagnostics.png)
+[![Equipment Diagnostics — pression, température et courant de l'APU](./mockups/02-equipment-diagnostics.png)](./screenshots/02-equipment-diagnostics.png)
 
 ### Incidents & Temporal Analysis
 
-![Incidents & Temporal Analysis — périodes documentées et répartition temporelle](./mockups/03-incidents-temporal-analysis.png)
+[![Incidents & Temporal Analysis — périodes documentées et répartition temporelle](./mockups/03-incidents-temporal-analysis.png)](./screenshots/03-incidents-temporal-analysis.png)
 
 Le PBIX professionnel embarque son thème Industrial Intelligence et utilise Segoe UI. La version originale reste disponible dans [`powerbi/Smart_Industrial_Maintenance.pbix`](./powerbi/Smart_Industrial_Maintenance.pbix). Le thème de référence initial est conservé dans [`powerbi/themes/industrial_premium_theme.json`](./powerbi/themes/industrial_premium_theme.json), avec les icônes industrielles sous [`powerbi/themes/icons/`](./powerbi/themes/icons).
 
-### Régénérer les mockups
+### Régénérer les captures et les mockups
 
-Avec Python et Pillow installés, lancer la commande suivante depuis la racine du dépôt.
+Exporter les trois pages du PBIX professionnel avec **Fichier > Exporter > PDF** dans Power BI Desktop. Avec Python, Pillow, pypdf et Poppler déjà disponibles, rendre le PDF puis créer les cadres :
 
 ```powershell
+python scripts/render_dashboard_screenshots.py --pdf chemin/rapport.pdf --renderer chemin/vers/pdftoppm.exe
 python scripts/create_dashboard_mockups.py
 ```
 
-Le script traite les images PNG, JPEG, WebP, BMP et TIFF directement présentes dans `screenshots/`. Il calcule la taille de chaque mockup d'après les dimensions de la capture et applique un facteur 2× avec un espacement constant. Les dossiers et le facteur d'export sont configurables.
+Le rendu vérifie les titres, l’ordre et les dimensions des trois pages avant de remplacer les captures. Il retire uniquement les marges de l’export PDF et rend le canevas en 3840 × 2160 à 192 dpi. Aucun logiciel n’est installé par les scripts. Playwright a été essayé, mais cette installation de Power BI Desktop n’exposait pas de point de connexion WebView2 ; les images publiées utilisent donc le rendu natif PDF.
+
+Le script Pillow traite les images PNG, JPEG, WebP, BMP et TIFF directement présentes dans `screenshots/`. Par défaut, il conserve leur résolution avec `--scale 1`, ajoute un espacement constant de 96 px et produit des mockups de **4032 × 2408** pour ces captures 4K. Les dossiers et le facteur d’export restent configurables ; un facteur supérieur agrandit l’image sans créer de détails supplémentaires.
 
 ```powershell
-python scripts/create_dashboard_mockups.py --input-dir screenshots --output-dir mockups --scale 2
+python scripts/create_dashboard_mockups.py --input-dir screenshots --output-dir mockups --scale 1
 ```
 
 Le PBIX professionnel conserve les sept mesures initiales et ajoute deux mesures de contexte et de sélection. La mesure d'observations incidentées utilise `KEEPFILTERS` pour respecter la sélection d'incident. Les 21 contrôles DAX ont réussi après fermeture et réouverture de cette version dans Desktop.
@@ -150,13 +153,13 @@ smart-industrial-maintenance-bi/
 ├── dax/                   # mesures DAX
 ├── docs/                  # audits, dictionnaire et guides
 ├── model/                 # modèle dimensionnel et bus matrix
-├── mockups/               # présentations PNG 2× des trois dashboards
+├── mockups/               # mockups PNG des trois captures 4K
 ├── powerbi/               # PBIX, thème et icônes
 ├── powerquery/            # requêtes M
 ├── presentation/          # six illustrations sources
 ├── presentation_pfe/      # script, assets, PPTX, PDF et notes
 ├── reports/figures/       # captures utilisées dans le rapport/README
-├── screenshots/           # captures réelles recadrées sur le rapport Power BI
+├── screenshots/           # captures PNG 4K issues de l’export natif Power BI
 ├── scripts/               # audit et préparation Python
 ├── .gitignore
 ├── LICENSE
