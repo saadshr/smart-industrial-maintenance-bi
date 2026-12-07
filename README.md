@@ -89,27 +89,43 @@ Les mesures sont calculées dans le modèle sémantique. Les valeurs affichées 
 
 ## Dashboards Power BI
 
-Le rapport Power BI contient trois pages :
+La version professionnelle est disponible dans [`powerbi/Smart_Industrial_Maintenance_PROFESSIONAL.pbix`](./powerbi/Smart_Industrial_Maintenance_PROFESSIONAL.pbix). Elle comporte trois pages :
 
-1. **Vue générale** : KPI globaux, évolution quotidienne des observations et durée des incidents documentés.
-2. **Surveillance des capteurs** : pression TP3, température de l'huile et courant moteur, avec analyse temporelle.
-3. **Incidents et OLAP** : historique des quatre incidents, observations associées, matrice temporelle et filtres `MonthName` et `Hour`.
+1. **Executive Overview** présente les indicateurs globaux, le volume quotidien des observations, leur répartition par incident et les périodes documentées.
+2. **Equipment Diagnostics** présente la pression TP3, la température de l'huile et le courant moteur, avec des courbes séparées et des couleurs stables par grandeur physique.
+3. **Incidents & Temporal Analysis** présente la chronologie des périodes, les observations associées et leurs répartitions mensuelle et horaire, avec un tableau détaillé et des filtres d'incident et de tranche horaire.
 
-Les captures représentatives ci-dessous sont des illustrations redessinées à partir des pages Power BI finales. Elles ne remplacent pas le fichier PBIX interactif.
+Les visuels ci-dessous utilisent des captures réelles de Power BI Desktop, prises le 7 décembre 2026 et recadrées sur le canevas du rapport. Les captures sources sont conservées dans [`screenshots/`](./screenshots/). Un script Pillow ajoute un cadre de fenêtre, des coins arrondis, une ombre et un fond dégradé, puis exporte les mockups PNG dans [`mockups/`](./mockups/). L'export 2× agrandit la capture source sans ajouter de détails aux données affichées.
 
-### Vue générale
+### Executive Overview
 
-![Vue générale](<./reports/figures/dashboard_1_Vue_generale .png>)
+![Executive Overview — indicateurs et observations associées aux incidents](./mockups/01-executive-overview.png)
 
-### Surveillance des capteurs
+### Equipment Diagnostics
 
-![Surveillance des capteurs](./reports/figures/Dashboard_2_Surveillence_des_capteurs.png)
+![Equipment Diagnostics — pression, température et courant de l'APU](./mockups/02-equipment-diagnostics.png)
 
-### Incidents et OLAP
+### Incidents & Temporal Analysis
 
-![Incidents et OLAP](./reports/figures/Dashboard3_Incidents_et_OLAP.png)
+![Incidents & Temporal Analysis — périodes documentées et répartition temporelle](./mockups/03-incidents-temporal-analysis.png)
 
-Le thème Power BI est disponible dans [`powerbi/themes/industrial_premium_theme.json`](./powerbi/themes/industrial_premium_theme.json), avec des icônes industrielles sous [`powerbi/themes/icons/`](./powerbi/themes/icons).
+Le PBIX professionnel embarque son thème Industrial Intelligence et utilise Segoe UI. La version originale reste disponible dans [`powerbi/Smart_Industrial_Maintenance.pbix`](./powerbi/Smart_Industrial_Maintenance.pbix). Le thème de référence initial est conservé dans [`powerbi/themes/industrial_premium_theme.json`](./powerbi/themes/industrial_premium_theme.json), avec les icônes industrielles sous [`powerbi/themes/icons/`](./powerbi/themes/icons).
+
+### Régénérer les mockups
+
+Avec Python et Pillow installés, lancer la commande suivante depuis la racine du dépôt.
+
+```powershell
+python scripts/create_dashboard_mockups.py
+```
+
+Le script traite les images PNG, JPEG, WebP, BMP et TIFF directement présentes dans `screenshots/`. Il calcule la taille de chaque mockup d'après les dimensions de la capture et applique un facteur 2× avec un espacement constant. Les dossiers et le facteur d'export sont configurables.
+
+```powershell
+python scripts/create_dashboard_mockups.py --input-dir screenshots --output-dir mockups --scale 2
+```
+
+Le PBIX professionnel conserve les sept mesures initiales et ajoute deux mesures de contexte et de sélection. La mesure d'observations incidentées utilise `KEEPFILTERS` pour respecter la sélection d'incident. Les 21 contrôles DAX ont réussi après fermeture et réouverture de cette version dans Desktop.
 
 ## Rapport et présentation
 
@@ -134,11 +150,13 @@ smart-industrial-maintenance-bi/
 ├── dax/                   # mesures DAX
 ├── docs/                  # audits, dictionnaire et guides
 ├── model/                 # modèle dimensionnel et bus matrix
+├── mockups/               # présentations PNG 2× des trois dashboards
 ├── powerbi/               # PBIX, thème et icônes
 ├── powerquery/            # requêtes M
 ├── presentation/          # six illustrations sources
 ├── presentation_pfe/      # script, assets, PPTX, PDF et notes
 ├── reports/figures/       # captures utilisées dans le rapport/README
+├── screenshots/           # captures réelles recadrées sur le rapport Power BI
 ├── scripts/               # audit et préparation Python
 ├── .gitignore
 ├── LICENSE
