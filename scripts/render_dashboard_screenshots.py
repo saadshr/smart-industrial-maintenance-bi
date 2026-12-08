@@ -1,7 +1,7 @@
 """Render the three-page native Power BI PDF export as lossless 4K PNGs.
 
 Requires existing Pillow, pypdf and Poppler (pdftoppm) installations.
-Export the professional report through Power BI Desktop > Export > PDF first.
+Export the final report through Power BI Desktop > Export > PDF first.
 """
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (
-    ("Executive Overview", "01-executive-overview"),
-    ("Equipment Diagnostics", "02-equipment-diagnostics"),
-    ("Incidents & Temporal Analysis", "03-incidents-temporal-analysis"),
+    ("Vue d’ensemble", "01-executive-overview"),
+    ("Diagnostic des équipements", "02-equipment-diagnostics"),
+    ("Analyse des incidents", "03-incidents-temporal-analysis"),
 )
 
 
@@ -33,7 +33,7 @@ def main() -> None:
         parser.error("Supply --renderer with the path to an existing pdftoppm executable.")
     reader = PdfReader(args.pdf)
     if len(reader.pages) != len(PAGES):
-        parser.error("Expected the professional report's three-page PDF export.")
+        parser.error("Expected the final report's three-page PDF export.")
     for page, (title, _) in zip(reader.pages, PAGES):
         if title not in (page.extract_text() or ""):
             parser.error(f"Unexpected page order: missing {title!r}.")

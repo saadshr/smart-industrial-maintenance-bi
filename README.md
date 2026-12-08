@@ -89,31 +89,31 @@ Les mesures sont calculées dans le modèle sémantique. Les valeurs affichées 
 
 ## Dashboards Power BI
 
-La version professionnelle est disponible dans [`powerbi/Smart_Industrial_Maintenance_PROFESSIONAL.pbix`](./powerbi/Smart_Industrial_Maintenance_PROFESSIONAL.pbix). Elle comporte trois pages :
+La version finale est disponible dans [`powerbi/Smart_Industrial_Maintenance_FINAL.pbix`](./powerbi/Smart_Industrial_Maintenance_FINAL.pbix). Elle comporte trois pages :
 
-1. **Executive Overview** présente les indicateurs globaux, le volume quotidien des observations, leur répartition par incident et les périodes documentées.
-2. **Equipment Diagnostics** présente la pression TP3, la température de l'huile et le courant moteur, avec des courbes séparées et des couleurs stables par grandeur physique.
-3. **Incidents & Temporal Analysis** présente la chronologie des périodes, les observations associées et leurs répartitions mensuelle et horaire, avec un tableau détaillé et des filtres d'incident et de tranche horaire.
+1. **Vue d’ensemble** présente les indicateurs globaux, le volume quotidien des observations, leur répartition par incident et les périodes documentées.
+2. **Diagnostic des équipements** présente la pression TP3, la température de l'huile et le courant moteur, avec des courbes séparées et des couleurs stables par grandeur physique.
+3. **Analyse des incidents** compare les durées documentées des quatre incidents et les volumes d’observations associés, avec leurs répartitions mensuelle et horaire, avec un tableau détaillé et des filtres d'incident et de tranche horaire.
 
-Les trois captures proviennent de l’export PDF natif du rapport Power BI Desktop du 7 décembre 2026. Les textes et graphiques vectoriels sont rendus directement en **PNG 4K (3840 × 2160)**, sans agrandir les anciennes captures. Les sources sont conservées dans [`screenshots/`](./screenshots/). Le script Pillow ajoute le cadre, les coins arrondis, l’ombre et le dégradé dans [`mockups/`](./mockups/), en conservant les pixels du rapport à leur résolution native. **Cliquer sur un aperçu pour ouvrir sa capture 4K et lire les chiffres en pleine résolution.**
+Les trois captures proviennent de l’export PDF natif de la version FINAL dans Power BI Desktop du 7 décembre 2026. Les textes et graphiques vectoriels sont rendus directement en **PNG 4K (3840 × 2160)**, sans agrandir les anciennes captures. Les sources sont conservées dans [`screenshots/`](./screenshots/). Le script Pillow ajoute le cadre, les coins arrondis, l’ombre et le dégradé dans [`mockups/`](./mockups/), en conservant les pixels du rapport à leur résolution native. **Cliquer sur un aperçu pour ouvrir sa capture 4K et lire les chiffres en pleine résolution.**
 
-### Executive Overview
+### Vue d’ensemble
 
-[![Executive Overview — indicateurs et observations associées aux incidents](./mockups/01-executive-overview.png)](./screenshots/01-executive-overview.png)
+[![Vue d’ensemble — indicateurs et observations associées aux incidents](./mockups/01-executive-overview.png)](./screenshots/01-executive-overview.png)
 
-### Equipment Diagnostics
+### Diagnostic des équipements
 
-[![Equipment Diagnostics — pression, température et courant de l'APU](./mockups/02-equipment-diagnostics.png)](./screenshots/02-equipment-diagnostics.png)
+[![Diagnostic des équipements — pression, température et courant de l'APU](./mockups/02-equipment-diagnostics.png)](./screenshots/02-equipment-diagnostics.png)
 
-### Incidents & Temporal Analysis
+### Analyse des incidents
 
-[![Incidents & Temporal Analysis — périodes documentées et répartition temporelle](./mockups/03-incidents-temporal-analysis.png)](./screenshots/03-incidents-temporal-analysis.png)
+[![Analyse des incidents — périodes documentées et répartition temporelle](./mockups/03-incidents-temporal-analysis.png)](./screenshots/03-incidents-temporal-analysis.png)
 
-Le PBIX professionnel embarque son thème Industrial Intelligence et utilise Segoe UI. La version originale reste disponible dans [`powerbi/Smart_Industrial_Maintenance.pbix`](./powerbi/Smart_Industrial_Maintenance.pbix). Le thème de référence initial est conservé dans [`powerbi/themes/industrial_premium_theme.json`](./powerbi/themes/industrial_premium_theme.json), avec les icônes industrielles sous [`powerbi/themes/icons/`](./powerbi/themes/icons).
+Le PBIX final embarque son thème Industrial Intelligence et utilise Segoe UI. La [version professionnelle précédente](./powerbi/Smart_Industrial_Maintenance_PROFESSIONAL.pbix) est conservée. La version originale reste disponible dans [`powerbi/Smart_Industrial_Maintenance.pbix`](./powerbi/Smart_Industrial_Maintenance.pbix). Le thème de référence initial est conservé dans [`powerbi/themes/industrial_premium_theme.json`](./powerbi/themes/industrial_premium_theme.json), avec les icônes industrielles sous [`powerbi/themes/icons/`](./powerbi/themes/icons).
 
 ### Régénérer les captures et les mockups
 
-Exporter les trois pages du PBIX professionnel avec **Fichier > Exporter > PDF** dans Power BI Desktop. Avec Python, Pillow, pypdf et Poppler déjà disponibles, rendre le PDF puis créer les cadres :
+Exporter les trois pages du PBIX final avec **Fichier > Exporter > PDF** dans Power BI Desktop. Avec Python, Pillow, pypdf et Poppler déjà disponibles, rendre le PDF puis créer les cadres :
 
 ```powershell
 python scripts/render_dashboard_screenshots.py --pdf chemin/rapport.pdf --renderer chemin/vers/pdftoppm.exe
@@ -128,7 +128,7 @@ Le script Pillow traite les images PNG, JPEG, WebP, BMP et TIFF directement pré
 python scripts/create_dashboard_mockups.py --input-dir screenshots --output-dir mockups --scale 1
 ```
 
-Le PBIX professionnel conserve les sept mesures initiales et ajoute deux mesures de contexte et de sélection. La mesure d'observations incidentées utilise `KEEPFILTERS` pour respecter la sélection d'incident. Les 21 contrôles DAX ont réussi après fermeture et réouverture de cette version dans Desktop.
+La version finale préserve les données, les neuf mesures et les relations de la version professionnelle. Elle harmonise le français, regroupe les KPI des équipements et élargit leurs courbes. La version professionnelle conserve les sept mesures initiales et ajoute deux mesures de contexte et de sélection. La mesure d'observations incidentées utilise `KEEPFILTERS` pour respecter la sélection d'incident. Les 21 contrôles DAX ont réussi lors de la validation de la version finale dans Desktop.
 
 ## Rapport et présentation
 

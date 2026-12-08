@@ -15,9 +15,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SUPPORTED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
 PAGE_TITLES = {
-    "01-executive-overview": "Executive Overview",
-    "02-equipment-diagnostics": "Equipment Diagnostics",
-    "03-incidents-temporal-analysis": "Incidents & Temporal Analysis",
+    "01-executive-overview": "Vue d’ensemble",
+    "02-equipment-diagnostics": "Diagnostic des équipements",
+    "03-incidents-temporal-analysis": "Analyse des incidents",
 }
 
 
